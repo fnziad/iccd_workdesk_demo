@@ -2,6 +2,20 @@
 
 ICCD WorkDesk is a sanitized personal-project workflow system for ICCD-style task assignment, employee visibility, reports, KPI tracking, storage/backup operations, activity logs, and role-based task workflows. It uses dummy data only.
 
+## Demo Notice
+
+This repository is a personal demo/portfolio version. It does not contain real company employee directories, production database dumps, real branch lists, real regulatory documents, or private organizational data. All seed users, task examples, branch/entity names, and dashboard records are synthetic.
+
+## Feature Overview
+
+- Role-based login and scoped navigation.
+- Hierarchy-aware dashboards for Super Admin, ICCD Head, Division Head, Wing Head, and Employee users.
+- Task creation for single employees or multi-employee teams with a team leader.
+- Task detail workflows for progress updates, edit, complete, reopen, forward, reassign, subtasks, team members, and partnerships.
+- Employee overview and profile analytics using dummy KPI data.
+- Private activity logs with Super Admin-wide visibility and filtered review.
+- Notifications, reports, storage/backup controls, recycle bin, and attachment workflows.
+
 ## Local Setup
 
 For a full collaborator setup on Windows or macOS, including PostgreSQL, Python, Node, seed data, verification, and troubleshooting, read [docs/setup-guide.md](docs/setup-guide.md).
