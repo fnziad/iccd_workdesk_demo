@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    
+    /* Solid Brand Colors */
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --primary-foreground: #ffffff;
+    
+    --secondary: #f1f5f9;
+    --secondary-hover: #e2e8f0;
+    --secondary-foreground: #334155;
+    
+    --border: #e2e8f0;
+    --input: #ffffff;
+    --ring: #94a3b8;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .dark body {
+    --background: #020617; /* slate-950 */
+    --foreground: #f8fafc; /* slate-50 */
+  }
+
+  input,
+  select,
+  textarea {
+    @apply text-slate-900 bg-white border-slate-300 placeholder:text-slate-500;
+  }
+
+  .dark input,
+  .dark select,
+  .dark textarea {
+    @apply text-slate-100 bg-slate-900 border-slate-700 placeholder:text-slate-400;
+    color-scheme: dark;
+  }
+
+  select option {
+    @apply text-slate-900 bg-white;
+  }
+
+  .dark select option {
+    @apply text-slate-100 bg-slate-900;
+  }
+}
+
+@layer components {
+  /* Minimal Flat Card */
+  .minimal-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm shadow-sm transition-colors;
+  }
+  
+  /* Navigation Link */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-none;
+  }
+  
+  .nav-link.active {
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-l-2 border-primary rounded-l-none font-semibold;
+  }
+  
+  /* Enterprise Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-4 bg-[#0284c7] hover:bg-[#0369a1] text-white text-sm font-medium rounded-sm border border-transparent shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-none;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium rounded-sm border border-slate-300 dark:border-slate-600 shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-none;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-4 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-sm border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-none;
+  }
+  
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 h-9 px-4 bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-medium rounded-sm border border-transparent shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:ring-offset-1 dark:focus:ring-offset-slate-900 transition-none;
+  }
+
+  /* Compact Input */
+  .input-field {
+    @apply h-9 px-3 w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-sm rounded-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors;
+  }
+
+  /* Typography */
+  .page-title {
+    @apply text-xl font-semibold tracking-tight text-slate-900 dark:text-white transition-colors;
+  }
+  
+  .section-title {
+    @apply text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-300 uppercase transition-colors;
+  }
+
+  /* Badges - Sharp and Minimal */
+  .status-badge {
+    @apply inline-flex items-center px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase rounded-sm border transition-colors;
+  }
+  
+  .status-notstarted {
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700;
+  }
+  
+  .status-inprogress {
+    @apply bg-blue-50 dark:bg-blue-900/30 text-[#0284c7] dark:text-blue-400 border-blue-200 dark:border-blue-800/50;
+  }
+  
+  .status-completed {
+    @apply bg-emerald-50 dark:bg-emerald-900/30 text-[#059669] dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/50;
+  }
+  
+  .status-overdue {
+    @apply bg-red-50 dark:bg-red-900/30 text-[#dc2626] dark:text-red-400 border-red-200 dark:border-red-800/50;
+  }
+  
+  .status-pending {
+    @apply bg-amber-50 dark:bg-amber-900/30 text-[#d97706] dark:text-amber-400 border-amber-200 dark:border-amber-800/50;
+  }
+
+  .data-table {
+    @apply text-slate-800 dark:text-slate-200;
+  }
+
+  .data-table thead {
+    @apply bg-slate-50 dark:bg-slate-950/80;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wide text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800;
+  }
+
+  .data-table td {
+    @apply px-4 py-3 border-b border-slate-100 dark:border-slate-800/80 text-slate-700 dark:text-slate-200;
+  }
+
+  .data-table tbody tr {
+    @apply hover:bg-slate-50 dark:hover:bg-slate-800/70;
+  }
+}
+
+/* Tabular Data (Mono) */
+.font-mono-data {
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Remove all Scrollbar customizations for native feel, or keep them extremely minimal */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
